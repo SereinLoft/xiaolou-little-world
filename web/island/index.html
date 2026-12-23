@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>星岛 · 渡星桥</title>
+<link rel="stylesheet" href="crossing.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<canvas id="island" aria-label="星岛全景，拖动环顾，滚轮缩放，双击回到初始视角"></canvas>
+<div id="passage" hidden><a href="../">← 回小楼的房间</a><span id="presence" role="status">正在看渡船时刻…</span><button id="find" hidden>小楼在哪</button></div>
+<nav id="deck" hidden aria-label="游览星岛">
+<div class="title"><span>✦</span><b>星 岛</b><time id="now"></time></div>
+<select id="place" aria-label="地点"><option value="overview">全岛鸟瞰</option><option value="bridge">渡星桥</option></select>
+<button id="eye">第一视角</button>
+<select id="mode" aria-label="与小楼同行"><option value="">小楼</option><option value="photo">纪念照</option><option value="wish">草地等流星</option><option value="lie">草地躺下</option><option value="home">屋里躺下</option></select>
+<select id="hour" aria-label="时段"><option value="">此刻</option><option value="13.4">午后</option><option value="17.45">黄昏</option><option value="21.5">入夜</option></select>
+<select id="weather" aria-label="天气"><option value="clear">晴天</option><option value="sunshower">太阳雨</option><option value="rain">雨天</option><option value="fog">雾天</option></select>
+<button id="lines">连线</button><select id="atlas" aria-label="分季节观星图"><option value="">认星座</option></select><button id="meteor">流星</button>
+<select id="scope" aria-label="望远镜"><option value="">望远镜</option><optgroup label="夜间"><option value="moon">月亮</option><option value="pleiades">昴星团</option><option value="orion">猎户座大星云</option><option value="jupiter">木星</option><option value="saturn">土星</option></optgroup><optgroup label="白天"><option value="lighthouse">汐见港灯塔</option><option value="boat">白波丸</option><option value="gull">海鸥</option></optgroup></select>
+<select id="trip" aria-label="播放"><option value="">自由看岛</option><option value="journey">跟着小楼</option><option value="tour">全景巡游</option><option value="day">一天</option><option value="weather">天气</option><option value="ferry">坐船进港</option><option value="back">离岛返航</option></select>
+<button id="tint" aria-pressed="false" title="蓝紫色的阴影与琥珀色灯光">暖灯</button>
+<button id="pause">暂停</button>
+</nav>
+<button id="hide" hidden aria-label="切换游览栏">⌄</button><output id="notice" hidden></output>
+<script src="../config.js"></script>
+<script src="../vendor/three-global/three.js"></script>
+<script src="../vendor/three-global/gltf-loader.js"></script>
+<script src="island-config.js"></script>
+<script src="layout.js"></script>
+<script src="island-map.js"></script>
+<script src="village.js"></script>
+<script src="glass.js"></script>
+<script src="shop.js"></script>
+<script src="life.js"></script>
+<script src="stage.js"></script>
+<script src="climate.js"></script>
+<script src="starsky.js"></script>
+<script src="island-far.js"></script>
+<script src="render.js"></script>
+<script src="camera.js"></script>
+<script src="shots.js"></script>
+<script src="ferry.js"></script>
+<script src="figure.js"></script>
+<script src="cinema.js"></script>
+<script src="boot.js"></script>
+<script type="module" src="live.js"></script>
+</body></html>

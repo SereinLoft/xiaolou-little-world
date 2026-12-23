@@ -1,0 +1,13 @@
+{
+  "name": "xiaolou-little-world",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "小楼的小世界 / Xiaolou's Little World: a 3D home and three places to wander, in the browser",
+  "license": "SEE LICENSE IN LICENSE",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node serve.mjs",
+    "test": "node --test test/*.test.mjs"
+  }
+}

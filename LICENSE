@@ -1,0 +1,41 @@
+小楼的小世界 / Xiaolou's Little World
+Copyright (c) 2026 SereinLoft
+
+Required Notice: Copyright (c) 2026 SereinLoft (https://github.com/SereinLoft/xiaolou-little-world)
+
+This project is source-available for noncommercial use with attribution.
+It is covered by two licenses. The full texts are in the LICENSES folder.
+
+1. Code: PolyForm Noncommercial License 1.0.0
+   LICENSES/PolyForm-Noncommercial-1.0.0.txt
+   https://polyformproject.org/licenses/noncommercial/1.0.0
+
+   Every .js, .mjs, .css, .html and .json file, unless listed under 2 or 3.
+
+2. Character, artwork and writing: CC BY-NC 4.0
+   LICENSES/CC-BY-NC-4.0.txt
+   https://creativecommons.org/licenses/by-nc/4.0/
+
+   - the character Xiaolou: web/model/*.vrm, web/model/motions/,
+     web/shrine/model/*.glb
+   - the pictures: web/img/, docs/images/
+   - the scenes, the drawings painted by the code, and the words she says
+     on the pages, as artistic works
+   - README files and other documentation
+
+   Please credit: "Xiaolou's Little World by SereinLoft, CC BY-NC 4.0",
+   with a link to this project, and say if you changed something.
+
+3. Third-party software keeps its own license. See THIRD-PARTY.md.
+
+------------------------------------------------------------------------
+
+中文说明（以上面的英文和许可证原文为准）
+
+本项目源码公开，可以非商用地使用、修改和分享，需要注明出处。
+
+- 代码：PolyForm Noncommercial 1.0.0。
+- 小楼的形象、模型、动作、图片、场景美术和文字：CC BY-NC 4.0。
+  署名请写「小楼的小世界，作者 SereinLoft，CC BY-NC 4.0」，附上本项目的链接；
+  如果改过，请说明改了什么。
+- 第三方组件保留各自的许可证，见 THIRD-PARTY.md。

@@ -1,0 +1,33 @@
+{
+  "room": {
+    "type": "vrm",
+    "file": "xiaolou-winter.vrm",
+    "scale": 0.75,
+    "version": "winter-bright-3",
+    "motions": {
+      "idle": "motions/winter-idle.vrma",
+      "sit": "motions/winter-sit.vrma",
+      "write": "motions/winter-write.vrma",
+      "sleep": "motions/winter-sleep.vrma",
+      "window": "motions/winter-window.vrma",
+      "play": "motions/winter-play.vrma",
+      "walk": "motions/winter-walk.vrma"
+    }
+  },
+  "outing": {
+    "type": "glb",
+    "file": "/shrine/model/xiaolou-winter.glb",
+    "height": 1.1,
+    "facing": 0,
+    "clips": {
+      "idle": "idle",
+      "walk": "little-walk",
+      "sit": "sit-pose",
+      "wave": "wave",
+      "look": "look-around",
+      "nod": "nod",
+      "curious": "curious"
+    },
+    "sitOffset": -0.202
+  }
+}

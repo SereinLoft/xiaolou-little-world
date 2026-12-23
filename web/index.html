@@ -1,0 +1,61 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src blob:">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="home.css">
+<script src="config.js"></script>
+<title>小楼的小世界</title>
+<link rel="icon" href="data:,">
+<main>
+<header>
+<div class="brand"><i data-icon="house"></i>小楼的家</div>
+<nav id="places" aria-label="房间"></nav>
+<section><button id="find" aria-controls="whisper" aria-expanded="false" title="问小鲸鱼 · Q"><img alt="">问小鲸鱼</button><button id="mapBtn" title="小楼的地图 · M"><i data-icon="map"></i>地图</button><button id="help" title="怎么玩 · ?" aria-label="使用说明"><i data-icon="help"></i></button></section>
+<nav id="outings" aria-label="出门走走"><a href="shrine/">星落庭</a><a href="harbor/">汐见港</a><a href="island/">星岛</a></nav>
+</header>
+<div id="stagebox">
+<canvas id="world" aria-label="小楼的家，拖动环视，WASD 自由走动"></canvas>
+<canvas hidden id="ocular" aria-label="望远镜，轻点放大，拖动环视"></canvas>
+<div id="roaming" hidden>
+<div id="doors"></div><i id="destination" hidden></i>
+<div id="radar"><b></b><svg viewBox="0 0 158 100" aria-label="位置和朝向"><g id="floorplan"></g><g id="marker"><circle r="5" fill="#fff5d6" stroke="#143444"/><path d="M-6 -6L0 -16L6 -6Z" fill="#fff2c6"/></g></svg><div id="passages"></div></div>
+<div id="pad"><button data-step="ArrowLeft" aria-label="左转">↶</button><button data-step="KeyW" aria-label="向前">↑</button><button data-step="ArrowRight" aria-label="右转">↷</button><button data-step="KeyA" aria-label="向左">←</button><button data-step="KeyS" aria-label="后退">↓</button><button data-step="KeyD" aria-label="向右">→</button></div>
+</div>
+<aside id="whisper" hidden>
+<div class="head"><img alt=""><h2>鲸鱼的耳语</h2><button class="shut" aria-label="收起线索">×</button></div>
+<p id="clue" aria-live="polite"></p>
+<p id="letter" hidden></p>
+<div class="row"><button id="lead">带我去找她</button><button id="follow">跟她散步</button></div>
+<div id="trail"></div><button id="gift" hidden>收下小楼的纪念画 ✧</button>
+</aside>
+<div id="reply" role="status" hidden><em></em><b></b><span></span></div>
+<div id="pins" hidden></div>
+<div id="orbitBar" hidden aria-label="调整视角">
+<button id="orbitWide">看全院</button><button id="orbitLanding">近看阳台</button>
+<button id="orbitTomato">番茄</button><button id="orbitSlate">黑板</button>
+<button id="orbitUp" aria-label="抬高" title="抬高">↑</button><button id="orbitDown" aria-label="降低" title="降低">↓</button>
+<button id="orbitMinus" aria-label="拉远">−</button><button id="orbitPlus" aria-label="拉近">＋</button>
+<button id="orbitSeek" title="飞到小楼身边">找小楼</button><button id="orbitExit">返回</button>
+</div>
+<button hidden id="back">返回</button><div id="toast" role="status"></div><div id="shade"></div>
+</div>
+<footer>
+<nav id="clock" aria-label="时段"><button data-time="day"><i data-icon="day"></i>白天</button><button data-time="dusk"><i data-icon="dusk"></i>黄昏</button><button data-time="night"><i data-icon="moon"></i>深夜</button></nav>
+<section id="actions"></section>
+<section><button id="orbit" title="自由视角 · V" aria-pressed="false">自由视角</button><button id="walk" title="漫游或返回 · F"><i data-icon="steps"></i><span>自由走动</span></button><button id="reset" title="复位 · R" aria-label="复位"><i data-icon="redo"></i></button><button id="hide" title="全画面 · H" aria-label="全画面"><i data-icon="full"></i></button></section>
+</footer></main>
+<dialog id="map"><div><h2>小楼的地图</h2><button data-close>收起</button></div><div id="houseplan"></div><p>点房间直接到达。漫游时，点右上角的地名可沿路走过去。</p></dialog>
+<dialog id="memo"><div><h2>写在观星亭</h2><button data-close>取消</button></div><form id="chalk"><input id="sentence" maxlength="36" aria-label="留言" placeholder="写一句话，留空恢复观星手记" autocomplete="off"><div><button type="submit">写上黑板</button></div></form></dialog>
+<dialog id="guide"><div><h2>在小楼家里逛逛</h2><button data-close>知道啦</button></div>
+<p><kbd>V</kbd> 自由视角。拖动环绕，滚轮拉近拉远，按住 Shift 拖动可平移。触屏用单指环绕、双指缩放和平移。点小楼靠近她，点院中地名飞过去，再点进入。选「近看阳台」可在廊下看窗景。再按 V 返回。</p>
+<p>小楼自己会起身，穿过家里的门，去做她想做的事。你换房间，她也会继续自己的行程。遇到她时打个招呼，她会多陪你一会儿。八个房间各留一颗星，就能收下一张纪念画。</p>
+<p>按 <kbd>Q</kbd> 问小鲸鱼要线索。「带我去找她」可以先到她要去的房间等她。「跟她散步」会一路跟着她，自己选房间或开始漫游就能离开。</p>
+<p>上方选房间，或按 <kbd>M</kbd> 看地图。在她停下来的地方，可以一起玩房间里的小彩蛋。按住画面拖动环视，滚轮拉近，双击物件看细节。</p>
+<p><kbd>1</kbd> 白天　<kbd>2</kbd> 黄昏　<kbd>3</kbd> 深夜。换房时会保留时段。去卧室关灯许愿，会切到深夜。</p>
+<p><kbd>F</kbd> 开始或结束漫游。用 <kbd>WASD</kbd> 走动，按住 Shift 快走，方向键左右转身、上下进退。也可以点空地走过去，或按住左下角的方向按钮。</p>
+<p>小地图上金点是出口。走近会自动换房，按 <kbd>E</kbd> 走向最近的出口，或点地名选路。想停下时，按一下方向键。</p>
+<p><kbd>R</kbd> 回到原视角　<kbd>H</kbd> 隐藏或显示界面　<kbd>Esc</kbd> 返回</p></dialog>
+<dialog id="art"><div><h2></h2><section><a id="save" download>保存</a><button data-close>收好</button></section></div><img id="picture" alt=""></dialog>
+<div id="load"><i data-icon="house"></i><b>小楼的自在生活</b><span>听见她的脚步了吗…第一次打开要久一点。</span></div>
+<div hidden id="cameras"><button data-room="overview"></button><button data-camera-reset></button></div><div hidden id="camera-hint"></div>
+<script type="module" src="home.js"></script>
+</html>

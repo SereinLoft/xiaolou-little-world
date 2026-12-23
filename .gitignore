@@ -1,0 +1,8 @@
+node_modules/
+# where she is, her notes and the token: yours alone
+data/
+.DS_Store
+Thumbs.db
+*.log
+# your own overrides stay on your machine
+local/

@@ -1,0 +1,20 @@
+{
+  "width": 15.8,
+  "height": 14.6,
+  "rooms": {
+    "living": { "label": "客厅", "rect": [0.3, 0.3, 7.4, 5.1] },
+    "study": { "label": "书房角", "rect": [7.7, 0.3, 4, 3.3] },
+    "bedroom": { "label": "卧室", "rect": [7.7, 3.6, 4, 4.1] },
+    "balcony": { "label": "阳台", "rect": [0.3, 5.4, 7.4, 2.3] },
+    "studio": { "label": "画室", "rect": [11.7, 0.3, 3.8, 7.4] },
+    "garden": { "label": "院子", "rect": [0.3, 8.0, 15.2, 6.3] }
+  },
+  "spots": {
+    "living": { "sofa": [3.4, 3.5], "tv": [3.4, 1.8], "window": [1.3, 2.4], "figures": [6.4, 2.3] },
+    "study": { "desk": [9.3, 2.1], "bookshelf": [10.9, 2.4] },
+    "bedroom": { "bed": [9.6, 5.8] },
+    "balcony": { "railing": [3.6, 6.8] },
+    "studio": { "easel": [13.2, 2.2], "gallery": [13.7, 5.6] },
+    "garden": { "bench": [6.8, 10.4], "bridge": [8.6, 11.6], "greenhouse": [12.6, 9.4], "pond": [3.0, 12.8] }
+  }
+}

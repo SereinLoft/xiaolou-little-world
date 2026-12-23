@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.jpg binary
+*.png binary
+*.glb binary
+*.vrm binary
+*.vrma binary
+web/vendor/** -diff linguist-vendored

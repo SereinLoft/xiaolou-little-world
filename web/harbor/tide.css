@@ -1,0 +1,6 @@
+html,body,canvas{margin:0;width:100%;height:100%;overflow:hidden;touch-action:none;background:#def1ef}
+body,button,select{font:14px "Microsoft YaHei",sans-serif;color:#284850}
+canvas{cursor:grab}canvas:active{cursor:grabbing}a,nav,aside,output{position:fixed}
+a,button,aside,output{background:#fffdf3cd;text-decoration:none;border:1px solid #fff9;color:inherit;border-radius:22px;box-shadow:0 2px 12px #2d455414;padding:.5em 1em;backdrop-filter:blur(8px)}a{top:18px;left:18px}nav{right:18px;top:18px}button{cursor:pointer}a:hover,button:hover{background:#fffdf3}aside{top:72px;left:18px}output{left:50%;bottom:6%;transform:translateX(-50%)}body.film :is(nav,a,aside,output){display:none}
+nav{display:flex;align-items:center;gap:8px}.where{border-radius:20px;background:#fffdf3e8;box-shadow:0 2px 12px #23425118;padding:.55em 1.1em}button:focus-visible{outline:2px solid #276674}
+@media(max-width:620px){nav{top:61px;right:10px;gap:6px}a{left:10px;top:12px}.where,button{font-size:13px}}

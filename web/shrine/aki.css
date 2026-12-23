@@ -1,0 +1,19 @@
+body{margin:0;background:#ece2cf;color:#462d2c;font:14px "Yu Mincho","SimSun",serif}canvas{display:block;touch-action:none}body.clean :is(header,footer,output,aside),[hidden]{display:none!important}header,footer,aside,output{position:fixed;display:flex;align-items:center;gap:6px}header{top:18px;left:19px}footer,output{bottom:20px;left:50%;transform:translateX(-50%)}footer,a,#play,aside,output{background:#fff9e8eb;border:1px solid #fff5d1;border-radius:22px;padding:7px 13px;box-shadow:0 3px 14px #311c4024}a,button,select{font:inherit;color:inherit;text-decoration:none;cursor:pointer}button,select{background:transparent;border:0;text-align:center}a:hover,button:hover,select:hover{color:#b93123}footer button{font:20px Georgia;line-height:1}aside{right:20px;top:20px}output{white-space:pre-wrap;text-align:center;line-height:1.8}#play{color:#933321}
+
+#nav{display:flex;align-items:center;gap:6px}
+#nav button,#nav span:not(:empty),dialog{background:#fff9e8ed;color:#623127;border:1px solid #fff4cd;border-radius:22px;padding:8px 14px;box-shadow:0 3px 14px #311c4024}
+#nav button:hover{color:#b93123}dialog{width:min(72vw,310px);padding:27px;text-align:center;border-radius:5px;transform:rotate(-1deg);border-top:5px solid #b7402c}
+dialog p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:2;font-size:18px}dialog time{color:#86654a}
+dialog button{color:#ae4425}dialog::backdrop{background:#27142652}
+@media(max-width:680px){#nav span{position:fixed;top:64px;left:18px}header{left:8px}}
+
+#invitation,#countdown{position:fixed;left:50%;transform:translateX(-50%);background:#fff8e9f2;border:1px solid #fff4cd;box-shadow:0 4px 18px #311c4038}
+#invitation{bottom:82px;border-radius:15px;display:flex;flex-wrap:wrap;justify-content:center;padding:8px;max-width:94vw}
+#invitation button{padding:9px 13px;border-right:1px solid #b785572b}
+#invitation button:disabled{color:#997c70;cursor:default}
+#countdown{top:13%;font:36px Georgia;color:#942915;border-radius:50%;padding:7px 18px}
+.clean :is(#invitation,#countdown,dialog){display:none}
+
+#whisper{position:fixed;transform:translate(-50%,-100%);border-radius:16px;padding:10px 16px;max-width:min(18em,58vw);box-shadow:0 4px 18px #42252433;line-height:1.6;background:#fffaf1f2;overflow-wrap:anywhere;pointer-events:none}
+#whisper:after{content:"";position:absolute;top:100%;left:47%;border:7px solid transparent;border-top-color:#fffaf1f2}
+.clean #whisper{display:none}
