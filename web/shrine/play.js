@@ -95,7 +95,7 @@ const player=H.player={active:false,
  let near=demo.live&&root.position.distanceTo(demo.root.position)<1.65
  if(!H.live&&near&&!nearDemo)fire('meet',demo.location||H.closest(demo.root.position.toArray()))
  nearDemo=near
- hint(S.t<noticeTo?notice:H.pair?.near()?'E  和小楼打个招呼':satAt?'E  起身':id?'E  '+(choices[id]?.[0]||'摸摸三花'):'')
+ hint(S.t<noticeTo?notice:H.pair?.near()?'E  和'+XiaolouConfig.name+'打个招呼':satAt?'E  起身':id?'E  '+(choices[id]?.[0]||'摸摸三花'):'')
  if(this.peek&&demo.live){filmAt('demo',S.t);return}
  let p=root.position.clone();p.y+=kind==='cat'?.31:satAt?.39:.61
  let d=V(-sin(yawCam)*cos(tilt),sin(tilt),-cos(yawCam)*cos(tilt)),dist=radius

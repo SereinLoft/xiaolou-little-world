@@ -3,7 +3,7 @@
   if(['shot','eye','figure','xiaolou','cam','fox','koi','cat','crow','sparrow'].some(k=>q.has(k)))return
   const create=tag=>document.createElement(tag)
   const button=create('button'),status=create('span')
-  button.textContent='小楼在哪';button.hidden=true
+  button.textContent=XiaolouConfig.name+'在哪';button.hidden=true
   el('nav').append(button,status)
   const paper=create('dialog'),date=create('time'),words=create('p'),close=create('button')
   close.textContent='收好';close.onclick=()=>paper.close()
@@ -45,14 +45,14 @@
         const changed=current?.startedAt!==c.startedAt
         current=c;parts=r.schedule(c)
         demo.live=true;button.hidden=false
-        const last=[[c.cat?.at,'三花听见她的脚步声了'],[c.omikuji?.at,'小楼抽到了一支'+(c.omikuji?.rank||'签')],
+        const last=[[c.cat?.at,'三花听见她的脚步声了'],[c.omikuji?.at,XiaolouConfig.name+'抽到了一支'+(c.omikuji?.rank||'签')],
           [c.ema?.at,'她在绘马架上挂了一块新木牌'],...(c.walks||[]).map(w=>[w.at,'她往'+anchors[w.place].label+'走去了'])]
           .filter(a=>a[0]).sort((a,b)=>b[0]-a[0])[0]
         if(changed){status.textContent='';toastUntil=0}
         if(last&&last[0]!==stamp&&(!changed||now()-last[0]<31000))live.message(last[1])
         stamp=last?.[0]
       }
-    }catch(e){console.error(e);live.message('暂时看不到小楼的位置')}
+    }catch(e){console.error(e);live.message('暂时看不到'+XiaolouConfig.name+'的位置')}
     finally{busy=false}
   }
   const animate=H.animate

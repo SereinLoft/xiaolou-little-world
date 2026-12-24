@@ -51,9 +51,11 @@ const plain = (value, limit, what) => {
   return text;
 };
 
-export function createWorld({ dir = process.env.LITTLE_WORLD_DATA || fileURLToPath(new URL('../data', import.meta.url)), now = Date.now, quiet = 45 * minute } = {}) {
+export const dataDirectory = () => process.env.LITTLE_WORLD_DATA || fileURLToPath(new URL('../data', import.meta.url));
+
+export function createWorld({ dir = dataDirectory(), now = Date.now, quiet = 45 * minute } = {}) {
   const file = path.join(dir, 'world.json');
-  const empty = { home: null, outing: null, notes: [], visits: [], seenVisit: 0 };
+  const empty = { home: null, outing: null, notes: [], visits: [] };
 
   function read() {
     try { return { ...empty, ...JSON.parse(fs.readFileSync(file, 'utf8')) }; }
@@ -88,7 +90,14 @@ export function createWorld({ dir = process.env.LITTLE_WORLD_DATA || fileURLToPa
       return result;
     } finally { fs.rmSync(lock, { force: true }); }
   }
-  const away = state => state.outing && now() < state.outing.until ? state.outing : null;
+  const away = (state, at = now()) => state.outing && at < state.outing.until ? state.outing : null;
+
+  // One snapshot for the page, text tools and optional photo lookup.
+  function snapshot(state) {
+    const at = now(), outing = away(state, at);
+    const home = !outing && state.home && at - state.home.at < quiet ? state.home : null;
+    return { mode: outing || home ? 'guest' : 'self', live: true, now: at, home, outing, note: state.notes.at(-1) ?? null };
+  }
 
   function doing(outing) {
     const route = routes[outing.place], t = now(), at = route.sample(route.schedule(outing), t);
@@ -104,27 +113,28 @@ export function createWorld({ dir = process.env.LITTLE_WORLD_DATA || fileURLToPa
 
   const world = {
     look() {
-      return change(state => {
-        const outing = away(state), lines = [`现在 ${hhmm(now())}。`];
-        if (outing) {
-          const route = routes[outing.place];
-          lines.push(`你在${placeName[outing.place]}，${doing(outing)}。天气：${sky(outing)}。${hhmm(outing.until)} 回家。`);
-          lines.push('在这里可以：' + Object.entries(acts[outing.place]).map(([name, kind]) => {
-            const list = wants[kind]?.(route);
-            return list ? `${name}（选一个：${list.join('、')}）` : name;
-          }).join('；') + '。');
-        } else {
-          const home = state.home;
-          lines.push(home ? `你在家，${spotName[home.spot]}，${sentence(home.activity)}` : '你在家。');
-          lines.push('家里可以去：' + Object.keys(spots).join('、') + '。');
-          lines.push('也可以出门：' + Object.keys(places).join('、') + '。');
-        }
-        const fresh = state.visits.filter(v => v.at > state.seenVisit);
-        if (fresh.length) lines.push('上次看过以后，有人来过：' + fresh.slice(-5).map(v => `${hhmm(v.at)} 在${v.where}跟你打了招呼`).join('；') + '。');
-        if (state.notes.length) lines.push('你最近留的纸条：' + state.notes.at(-1).text);
-        state.seenVisit = now();
-        return lines.join('\n');
-      });
+      const state = read(), { outing, home, note, now: at } = snapshot(state);
+      const lines = [`现在 ${hhmm(at)}。`];
+      if (outing) {
+        const route = routes[outing.place];
+        lines.push(`你在${placeName[outing.place]}，${doing(outing)}。天气：${sky(outing)}。${hhmm(outing.until)} 回家。`);
+        lines.push('在这里可以：' + Object.entries(acts[outing.place]).map(([name, kind]) => {
+          const list = wants[kind]?.(route);
+          return list ? `${name}（选一个：${list.join('、')}）` : name;
+        }).join('；') + '。');
+      } else {
+        lines.push(home ? `你在家，${spotName[home.spot]}，${sentence(home.activity)}` : '现在由她自己活动，网页里的实时位置未知。');
+        lines.push('家里可以去：' + Object.keys(spots).join('、') + '。');
+        lines.push('也可以出门：' + Object.keys(places).join('、') + '。');
+      }
+      const visits = state.visits;
+      if (visits.length) {
+        const older = visits.length > 5 ? `（另有 ${visits.length - 5} 条较早记录）` : '';
+        lines.push('最近来访' + older + '：' + visits.slice(-5).map(v =>
+          `${hhmm(v.at)} 在${v.where}跟你打了招呼`).join('；') + '。');
+      }
+      if (note) lines.push('你最近留的纸条：' + note.text);
+      return lines.join('\n');
     },
     go({ spot, activity, asleep = false } = {}) {
       const id = Object.hasOwn(spots, spot) ? spots[spot] : null;
@@ -190,9 +200,17 @@ export function createWorld({ dir = process.env.LITTLE_WORLD_DATA || fileURLToPa
     },
     // What the pages read. Nothing here identifies a visitor.
     view() {
-      const state = read(), outing = away(state), note = state.notes.at(-1) ?? null;
-      const home = !outing && state.home && now() - state.home.at < quiet ? state.home : null;
-      return { mode: outing || home ? 'guest' : 'self', live: true, now: now(), home, outing, note };
+      return snapshot(read());
+    },
+    // Only the local maintenance command calls this. It is not an HTTP or MCP action.
+    clearRecords(kind) {
+      if (kind !== 'notes' && kind !== 'visits') throw Error('请选择 notes 或 visits。');
+      return change(state => {
+        const count = state[kind].length;
+        state[kind] = [];
+        if (kind === 'visits') delete state.seenVisit; // Legacy saves.
+        return count;
+      });
     },
   };
   return world;
@@ -201,7 +219,7 @@ export function createWorld({ dir = process.env.LITTLE_WORLD_DATA || fileURLToPa
 // One list drives the MCP tools and the local address.
 const text = description => ({ type: 'string', description });
 export const tools = [
-  { name: 'room_look', run: 'look', readOnly: true, description: '看看你的小世界：你在哪、几点、能去哪、有没有人来过。先看一眼再决定做什么。(Look around your little world.)', input: {} },
+  { name: 'room_look', run: 'look', readOnly: true, description: '查看当前安排、时间、能去的地方、最近五次招呼和最近纸条。自主活动时无法得知网页里的实时位置。(Look around your little world.)', input: {} },
   { name: 'room_go', run: 'go', description: '在家里走到一个地方，待在那里。(Walk to a spot at home.)', required: ['spot'],
     input: { spot: { type: 'string', enum: Object.keys(spots), description: '要去的地方' }, activity: text('正在做什么，一句话，40 字以内，来访的人会看到。可以不写。'), asleep: { type: 'boolean', description: '在床上时可以睡觉' } } },
   { name: 'room_go_out', run: 'goOut', description: '出门去一个景点。到点会自己回家。(Go out to one of the three places.)', required: ['place'],
@@ -219,7 +237,7 @@ export function call(world, name, args) {
   return world[tool.run](args);
 }
 
-export function token(dir = process.env.LITTLE_WORLD_DATA || fileURLToPath(new URL('../data', import.meta.url))) {
+export function token(dir = dataDirectory()) {
   const file = path.join(dir, 'token.txt');
   fs.mkdirSync(dir, { recursive: true });
   try { fs.writeFileSync(file, randomBytes(24).toString('base64url') + '\n', { flag: 'wx', mode: 0o600 }); } catch (e) { if (e.code !== 'EEXIST') throw e; }

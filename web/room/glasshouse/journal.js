@@ -20,10 +20,10 @@ function pages(period,stage){
    line([[i+41,82],[i+459,82]],'#c9834db2',1.7);
    line([[i+41,553],[i+459,553]],'#c9834da1',1.7);
  }
- function text(str,x,y,s,col=ink,align='left'){
-   c.font='bold '+s+'px KaiTi,STKaiti,serif';c.textAlign=align;c.fillStyle=col;c.fillText(str,x,y);
+ function text(str,x,y,s,col=ink,align='left',maxWidth=1000){
+   c.font='bold '+s+'px KaiTi,STKaiti,serif';c.textAlign=align;c.fillStyle=col;c.fillText(str,x,y,maxWidth);
  }
- text('小 楼 的 暖 房 手 记',49,61,26,ink);
+ text([...XiaolouConfig.name].join(' ')+' 的 暖 房 手 记',49,61,26,ink,'left',300);
  text('3月20日',454,60,23,red,'right');
  text('№ '+n,550,62,24,red);text(label,941,61,32,ink,'right');
  function leaf(x,y,rot,s,col){

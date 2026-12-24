@@ -1,0 +1,35 @@
+小楼的小世界 / Xiaolou's Little World
+Copyright (c) 2026 SereinLoft
+https://github.com/SereinLoft/xiaolou-little-world
+
+作品署名与许可 / Credits and terms
+https://github.com/SereinLoft/xiaolou-little-world/blob/main/LICENSE
+
+代码及通用逻辑 / Project code
+PolyForm Noncommercial 1.0.0
+Required Notice: Copyright (c) 2026 SereinLoft (https://github.com/SereinLoft/xiaolou-little-world)
+https://polyformproject.org/licenses/noncommercial/1.0.0
+
+独立场景美术与文字 / Separate scenery and writing
+CC BY-NC 4.0
+https://creativecommons.org/licenses/by-nc/4.0/
+
+小楼的形象、模型与专属动作 / Character, models and dedicated motions
+Xiaolou Character and Model License 1.0
+https://github.com/SereinLoft/xiaolou-little-world/blob/main/LICENSES/Xiaolou-Character-1.0.zh-CN.md
+https://github.com/SereinLoft/xiaolou-little-world/blob/main/LICENSES/Xiaolou-Character-1.0.en.md
+VRM Public License 1.0 and embedded settings (including disclaimer)
+https://vrm.dev/licenses/1.0/
+
+个人可私下修改，按许可分享署名的非商业成品。向别人提供可运行的房间或
+公开托管网页时，请先替换角色素材，除非取得另行许可。所用场景需另行署名。
+Individuals may make private modifications and share credited, noncommercial
+finished works under the applicable terms. Replace the Character Assets before
+distributing runnable builds or hosting a public site unless separately authorised.
+
+第三方组件 / Third-party notices
+https://github.com/SereinLoft/xiaolou-little-world/blob/main/THIRD-PARTY.md
+three.js r169, r180 (MIT) · vendor/three/LICENSE, vendor/three-global/LICENSE
+@pixiv/three-vrm and three-vrm-animation (MIT)
+vendor/three-vrm/LICENSE, vendor/three-vrm-animation/LICENSE
+mmd-parser (MIT) · vendor/three/addons/libs/LICENSE.mmd-parser

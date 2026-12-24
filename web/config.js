@@ -23,17 +23,20 @@
   const { timeZone, lat, lon } = settings.location === 'auto' ? here() : settings.location;
   globalThis.XiaolouConfig = Object.freeze({ name: settings.name, timeZone, lat, lon });
 
-  // The pages are written with her first name in them. Another name replaces it as the text appears.
+  // Runs once after the static markup, before any saved or user-written text appears.
   if (settings.name === '小楼' || typeof document === 'undefined') return;
-  const swap = text => text.replaceAll('小楼', settings.name), attributes = ['title', 'aria-label', 'alt', 'label'];
+  const swap = text => text.replaceAll('小楼', () => settings.name);
   function rename(node) {
-    if (node.nodeType === Node.TEXT_NODE) { if (node.data.includes('小楼')) node.data = swap(node.data); return; }
-    if (node.nodeType !== Node.ELEMENT_NODE) return;
-    for (const a of attributes) if (node.getAttribute(a)?.includes('小楼')) node.setAttribute(a, swap(node.getAttribute(a)));
-    if (!['SCRIPT', 'STYLE'].includes(node.tagName)) node.childNodes.forEach(rename);
+    if (node.nodeType === Node.TEXT_NODE) {
+      if (node.data.includes('小楼')) node.data = swap(node.data);
+      return;
+    }
+    if (node.nodeType !== Node.ELEMENT_NODE || ['SCRIPT', 'STYLE'].includes(node.tagName)) return;
+    for (const attr of ['title', 'aria-label', 'alt', 'label']) {
+      const text = node.getAttribute(attr);
+      if (text?.includes('小楼')) node.setAttribute(attr, swap(text));
+    }
+    node.childNodes.forEach(rename);
   }
   rename(document.documentElement);
-  new MutationObserver(changes => {
-    for (const c of changes) c.type === 'childList' ? c.addedNodes.forEach(rename) : rename(c.target);
-  }).observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: attributes });
 })();

@@ -520,7 +520,7 @@
     const points=drawPart('stars',T.Points,pointAttr,pointsVertex,pointsFragment,true);
     const starCount=points.geometry.attributes.position.count;
     const ncp=V(0,0,1), galaxyAxis=V(0,0,1).applyMatrix3(galactic);
-    let latitude=clamp(Number(options.lat??51.51),-90,90), longitude=Number(options.lon??-.13);
+    let latitude=clamp(Number(options.lat??35),-90,90), longitude=Number(options.lon??0);
     let time=0,fx=0,lst=0,phase,manualMoon=null,manualMeteor=null,slot=-Infinity,automatic;
     const defaultMeteor=eastNorth(195*RAD,29*RAD);
     function horizontal(){

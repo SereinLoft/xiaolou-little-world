@@ -14,7 +14,7 @@ if(!['cam','eye','figure','paused','t','weather','hour','date','tz','lat','lon',
   const now=()=>Date.now()
   function follow(on){
     following=!!(current&&on)
-    find.textContent=following?'自由看岛':'小楼在哪'
+    find.textContent=following?'自由看岛':XiaolouConfig.name+'在哪'
     find.setAttribute('aria-pressed',String(following))
     last=null
   }
@@ -45,7 +45,7 @@ if(!['cam','eye','figure','paused','t','weather','hour','date','tz','lat','lon',
       find.hidden=false
     }catch(e){
       console.error(e)
-      if(!current)hide('暂时看不到小楼的位置')
+      if(!current)hide('暂时看不到'+XiaolouConfig.name+'的位置')
     }finally{busy=false}
   }
   function before(t){

@@ -1,3 +1,4 @@
+import '../../config.js';
 import {localStops as stops,stops as every,trail,passages} from './routes.js';
 import {rooms,distance} from '../roam/plan.js';
 import {sentence} from '../../world/outing.js';
@@ -128,16 +129,16 @@ export function routine(random=personalRandom()){
    met.add(her.location);
    if(!hello){stay+=18;hello=true}
    rev++;
-   if(her.asleep)return '小楼睡得很香，枕边还给你留了一小块月光。';
-   if(wanted)return sentence(her.activity)+'看见你来了，小楼朝你挥了挥手。';
+   if(her.asleep)return XiaolouConfig.name+'睡得很香，枕边还给你留了一小块月光。';
+   if(wanted)return sentence(her.activity)+'看见你来了，'+XiaolouConfig.name+'朝你挥了挥手。';
    return stops[current].reply;
  }
  function clue(){
    if(phase!=='rest')return her.passing?'门刚刚轻轻合上了。再听一听……':
      '哒，哒，哒。她正往一个地方去……'+(every[next].clue||'');
    if(her.asleep)return '呼——小鲸鱼在替她守着一场梦。';
-   if(current==='exit')return wanted?.activity||'小楼出门了。';
-   if(wanted)return '小楼在'+rooms[every[current].place].name+'，'+sentence(her.activity);
+   if(current==='exit')return wanted?.activity||XiaolouConfig.name+'出门了。';
+   if(wanted)return XiaolouConfig.name+'在'+rooms[every[current].place].name+'，'+sentence(her.activity);
    return stops[current].clue;
  }
  settle('sofa','dusk');

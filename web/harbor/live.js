@@ -3,7 +3,7 @@
 ;(()=>{
  if(['eye','cam','figure','paused','t','weather','hour','seed','timelapse','debug','boat','xiaolou'].some(k=>param(k)!==null))return
  const nav=document.getElementById('nav'),find=document.createElement('button'),notice=document.createElement('span')
- find.type='button';find.textContent='小楼在哪';find.hidden=true
+ find.type='button';find.textContent=XiaolouConfig.name+'在哪';find.hidden=true
  notice.className='where';notice.setAttribute('role','status');notice.textContent='正在看码头…'
  nav.prepend(notice,find)
  const fmt=new Intl.DateTimeFormat('en-GB',{timeZone:XiaolouConfig.timeZone,hourCycle:'h23',hour:'2-digit',minute:'2-digit',second:'2-digit'})
@@ -42,7 +42,7 @@
      notice.hidden=true;find.hidden=false
    }catch(e){
      console.error(e)
-     if(!current)hide('暂时看不到小楼的位置')
+     if(!current)hide('暂时看不到'+XiaolouConfig.name+'的位置')
    }finally{busy=false}
  }
  function clock(t){

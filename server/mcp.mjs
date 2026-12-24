@@ -13,6 +13,10 @@ const listed = tools.map(({ name, description, input, required = [], readOnly = 
   annotations: { readOnlyHint: readOnly, destructiveHint: false, openWorldHint: false },
 }));
 
+// Photos are opt-in, scoped to this MCP process and never served over HTTP.
+const photos = process.argv.slice(2).includes('--photos') ? await import('./photos.mjs') : null;
+if (photos) listed.push(photos.tool);
+
 const send = message => process.stdout.write(JSON.stringify({ jsonrpc: '2.0', ...message }) + '\n');
 const fail = (id, code, message, data) => send({ id, error: { code, message, ...(data && { data }) } });
 
@@ -31,7 +35,10 @@ function answer({ id, method, params = {} }) {
       return reply({ supportedVersions: [modern, ...legacy], capabilities: { tools: {} }, instructions }, true);
     case 'tools/list': return reply({ tools: listed }, true);
     case 'tools/call':
-      try { return reply({ content: [{ type: 'text', text: call(world, params.name, params.arguments) }] }); }
+      try {
+        if (photos && params.name === photos.tool.name) return reply({ content: photos.see(world) });
+        return reply({ content: [{ type: 'text', text: call(world, params.name, params.arguments) }] });
+      }
       catch (e) {
         if (e.unknown) return fail(id, -32602, e.message);
         return reply({ content: [{ type: 'text', text: e.message }], isError: true });
@@ -47,4 +54,4 @@ createInterface({ input: process.stdin }).on('line', line => {
   if (typeof message?.method !== 'string') return message?.id === undefined ? undefined : fail(message.id, -32600, 'Invalid request');
   if (message.id === undefined || message.id === null) return; // A notification.
   try { answer(message); } catch (e) { console.error(e); fail(message.id, -32603, 'Internal error'); }
-}).on('close', () => process.exit(0));
+}); // Let stdout drain even when a client closes stdin after requesting a photo.

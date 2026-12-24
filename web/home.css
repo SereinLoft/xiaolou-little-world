@@ -104,6 +104,10 @@ body.orbiting #toast{bottom:70px;pointer-events:none}
 #orbitBar button{font-size:13px;letter-spacing:0;padding:6px 9px;color:#fae7bf;background:transparent;border:none;white-space:nowrap}
 #orbitBar button:hover{background:#ffddad29}#orbitBar button:focus-visible,#pins button:focus-visible{outline:2px solid #ffe3aa}
 #orbitBar button:last-child{color:#9ae5d8}
+#guide summary{cursor:pointer;color:#ffda98}
+#guide details{border-top:1px solid #ffdd9a44;padding-top:12px}
+#guide details div{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+#guide details a{color:#ffda98}
 #memo input{width:100%;margin:16px 0;background:#0b2b30;border:1px solid #ebb97c99;color:#fbe0af;padding:12px;font:17px KaiTi,serif;border-radius:9px}
 #memo{width:min(90vw,400px)}.orbiting canvas{cursor:grab}.orbiting canvas:active{cursor:grabbing}
 @media(max-width:790px){#orbitBar button{font-size:12px;padding:7px 5px}#pins button{font-size:12px;padding:5px 7px}#orbit{font-size:12px;padding:5px 8px}#orbitBar{bottom:7px}}

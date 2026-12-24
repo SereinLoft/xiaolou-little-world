@@ -3,39 +3,55 @@ Copyright (c) 2026 SereinLoft
 
 Required Notice: Copyright (c) 2026 SereinLoft (https://github.com/SereinLoft/xiaolou-little-world)
 
-This project is source-available for noncommercial use with attribution.
-It is covered by two licenses. The full texts are in the LICENSES folder.
+The project is source-available for noncommercial use. The license for
+each part is listed below. The license texts govern their own terms.
 
-1. Code: PolyForm Noncommercial License 1.0.0
+1. Software · PolyForm Noncommercial 1.0.0
    LICENSES/PolyForm-Noncommercial-1.0.0.txt
    https://polyformproject.org/licenses/noncommercial/1.0.0
 
-   Every .js, .mjs, .css, .html and .json file, unless listed under 2 or 3.
+   The project's code and configuration, including general animation
+   logic, in .js, .mjs, .css, .html and .json files. Third-party code and
+   the artistic content described below have their own terms.
 
-2. Character, artwork and writing: CC BY-NC 4.0
+2. Scenery, artwork and writing · CC BY-NC 4.0
    LICENSES/CC-BY-NC-4.0.txt
    https://creativecommons.org/licenses/by-nc/4.0/
 
-   - the character Xiaolou: web/model/*.vrm, web/model/motions/,
-     web/shrine/model/*.glb
-   - the pictures: web/img/, docs/images/
-   - the scenes, the drawings painted by the code, and the words she says
-     on the pages, as artistic works
-   - README files and other documentation
+   Covers independent scenery, room textures in web/img/, drawings made
+   by the code, scene artwork in docs/images/, dialogue and documentation.
+   Excludes Character Assets, third-party materials and license texts.
+   Credit SereinLoft and Xiaolou's Little World, link to the project and
+   license, and indicate changes.
 
-   Please credit: "Xiaolou's Little World by SereinLoft, CC BY-NC 4.0",
-   with a link to this project, and say if you changed something.
+3. Xiaolou · Xiaolou Character and Model License 1.0
+   LICENSES/Xiaolou-Character-1.0.zh-CN.md
+   LICENSES/Xiaolou-Character-1.0.en.md
 
-3. Third-party software keeps its own license. See THIRD-PARTY.md.
+   Covers Xiaolou's character design and depictions, including those in
+   docs/images/garden.jpg and docs/images/home.jpg, and the assets in
+   web/model/xiaolou-winter.vrm, web/shrine/model/xiaolou-winter.glb
+   and web/model/motions/winter-*.vrma. In mixed images, section 2 covers
+   the scenery and section 3 covers Xiaolou. The VRM file also uses the
+   VRM Public License 1.0 and its embedded settings (https://vrm.dev/licenses/1.0/).
+   The Chinese text controls for the character license. Earlier valid
+   grants remain unaffected.
+
+4. Third-party material retains its own licenses. See THIRD-PARTY.md.
 
 ------------------------------------------------------------------------
 
-中文说明（以上面的英文和许可证原文为准）
+中文说明
 
-本项目源码公开，可以非商用地使用、修改和分享，需要注明出处。
+请按使用的内容分别查看许可原文。
 
-- 代码：PolyForm Noncommercial 1.0.0。
-- 小楼的形象、模型、动作、图片、场景美术和文字：CC BY-NC 4.0。
-  署名请写「小楼的小世界，作者 SereinLoft，CC BY-NC 4.0」，附上本项目的链接；
-  如果改过，请说明改了什么。
-- 第三方组件保留各自的许可证，见 THIRD-PARTY.md。
+1. 本项目代码、配置及通用动画逻辑适用 PolyForm Noncommercial 1.0.0。
+   转发时请保留许可要求的声明，包括本文件开头的 Required Notice。
+2. 独立场景美术、房间贴图、程序绘制的画作、对白与文档适用 CC BY-NC 4.0。
+   请注明《小楼的小世界》和 SereinLoft，附上项目及许可链接并说明改动。
+   此范围不含角色素材、第三方内容及各许可文本。
+3. 小楼的具体形象、室内 VRM、外出 GLB、专属 VRMA 动作适用
+   《小楼角色与模型使用许可》1.0，中英文有差异时以中文版为准。
+   同一画面里的场景按第 2 项使用，小楼按第 3 项使用。VRM 同时适用
+   VRM Public License 1.0 及模型内嵌设置。已有效授出的其他权利不受影响。
+4. 第三方内容各自保留原许可，见 THIRD-PARTY.md。

@@ -59,10 +59,10 @@ export function orbitControl(canvas,her,enter,tell){
    animate(to,next,id,clamp(860+span*62,900,1810));
  }
  function seek(){
-   if(her.location==='out'){tell('小楼出门了。');return}
+   if(her.location==='out'){tell(XiaolouConfig.name+'出门了。');return}
    if(!mode)return;
    const exterior=ids.includes(her.location);
-   if(mode==='yard'?!exterior:mode!==her.location){tell('小楼在'+rooms[her.location].name+'，可以问问小鲸鱼。');return}
+   if(mode==='yard'?!exterior:mode!==her.location){tell(XiaolouConfig.name+'在'+rooms[her.location].name+'，可以问问小鲸鱼。');return}
    const [x,z]=her.seat||her.pos,y=(exterior&&her.location!=='balcony'?-.68:0)+(her.asleep?.803:her.seat?.974:1.091);
    let to,next;
    if(mode==='yard'){

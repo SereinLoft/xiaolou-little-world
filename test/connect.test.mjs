@@ -27,7 +27,7 @@ test('at home, out and back, then left alone', () => {
   world.visit({ where: '书房' });
   assert.match(world.look(), /书房跟你打了招呼/);
   const again = world.look();
-  assert.doesNotMatch(again, /打了招呼/);
+  assert.match(again, /书房跟你打了招呼/, 'reading is repeatable');
   assert.match(again, /暗下来。\n/);
   t += 46 * minute;
   assert.equal(world.view().mode, 'self', 'a quiet AI hands her back');

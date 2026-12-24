@@ -67,7 +67,7 @@ export function memento(met){
  texture(73000);
  text('在 家 里 遇 见 你',500,610,31);
  text('你在八个地方找到我。其实，每一次我也都找到了你。',500,656,19,'#ffebcd');
- text('小 楼  ·  星 岛',500,696,15,'#8ed9cb');
+ text([...XiaolouConfig.name].join(' ')+'  ·  星 岛',500,696,15,'#8ed9cb');
  c.strokeStyle='#ffda986b';c.lineWidth=1.1;c.strokeRect(22,22,956,706);
  for(const x of [22,978])for(const y of [22,728])star(x,y,7);
  return p.image.toDataURL('image/png');

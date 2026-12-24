@@ -2,7 +2,6 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src blob:">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="home.css">
-<script src="config.js"></script>
 <title>小楼的小世界</title>
 <link rel="icon" href="data:,">
 <main>
@@ -53,9 +52,15 @@
 <p><kbd>1</kbd> 白天　<kbd>2</kbd> 黄昏　<kbd>3</kbd> 深夜。换房时会保留时段。去卧室关灯许愿，会切到深夜。</p>
 <p><kbd>F</kbd> 开始或结束漫游。用 <kbd>WASD</kbd> 走动，按住 Shift 快走，方向键左右转身、上下进退。也可以点空地走过去，或按住左下角的方向按钮。</p>
 <p>小地图上金点是出口。走近会自动换房，按 <kbd>E</kbd> 走向最近的出口，或点地名选路。想停下时，按一下方向键。</p>
-<p><kbd>R</kbd> 回到原视角　<kbd>H</kbd> 隐藏或显示界面　<kbd>Esc</kbd> 返回</p></dialog>
+<p><kbd>R</kbd> 回到原视角　<kbd>H</kbd> 隐藏或显示界面　<kbd>Esc</kbd> 返回</p>
+<details><summary>本机记录与许可</summary>
+<p>黑板、相遇和出游进度保存在这个浏览器里。清除后会刷新页面。纸条和打招呼记录单独保存在本机服务中，清理方法见 README。</p>
+<div><button id="clearProgress" type="button">清除浏览器进度</button>
+<a href="NOTICE.txt" target="_blank" rel="noopener">作品署名与许可</a></div>
+</details></dialog>
 <dialog id="art"><div><h2></h2><section><a id="save" download>保存</a><button data-close>收好</button></section></div><img id="picture" alt=""></dialog>
 <div id="load"><i data-icon="house"></i><b>小楼的自在生活</b><span>听见她的脚步了吗…第一次打开要久一点。</span></div>
 <div hidden id="cameras"><button data-room="overview"></button><button data-camera-reset></button></div><div hidden id="camera-hint"></div>
+<script src="config.js"></script>
 <script type="module" src="home.js"></script>
 </html>

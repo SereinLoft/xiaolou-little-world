@@ -52,9 +52,9 @@ export const studioViews = {
   art: [[13.027,1.366,3.056], [13.7,1.209,2.19], 55],
   gallery: [[13.62,1.45,5.60], [11.824,1.45,5.60], 46],
 };
-const ukDay = new Intl.DateTimeFormat('en-CA', { timeZone: XiaolouConfig.timeZone, month: '2-digit', day: '2-digit' });
+const localDay = new Intl.DateTimeFormat('en-CA', { timeZone: XiaolouConfig.timeZone, month: '2-digit', day: '2-digit' });
 function dateLabel(at) {
-  const parts = ukDay.formatToParts(at);
+  const parts = localDay.formatToParts(at);
   return ['month','day'].map(key => parts.find(p => p.type === key).value).join('-');
 }
 

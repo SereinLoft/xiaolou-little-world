@@ -6,3 +6,9 @@ Thumbs.db
 *.log
 # your own overrides stay on your machine
 local/
+# Keep local credentials out of release snapshots
+.env
+.env.*
+*.pem
+*.key
+*.p12

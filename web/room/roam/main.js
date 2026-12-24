@@ -6,7 +6,7 @@ import {ring} from '../breeze/ring.js';
 import {glass} from '../zenith/lens.js';
 import {routine} from '../life/routine.js';
 import {companion} from '../life/companion.js';
-import {awayText,greet as sayHello,presence,until} from '../../world/world.js';
+import {awayText,comeHome,greet as sayHello,presence,until} from '../../world/world.js';
 import {messenger,memento} from '../life/keepsake.js';
 import {rooms} from './plan.js';
 import {orbitControl} from './orbit.js';
@@ -30,7 +30,9 @@ export function launch(layout,town,asset,urls){
  const portfolio=prints(),letters=new Map(),telescope=glass($('#ocular'));
  for(const {image,name} of portfolio.rows)urls.set('/drawings/'+name,image.toDataURL());
  function fail(why){
-   failed=true;load.style.opacity=1;load.innerHTML='<b>暂时打不开小楼的家</b><span>'+why+'</span>';
+   failed=true;load.style.opacity=1;const heading=document.createElement('b'),detail=document.createElement('span');
+   heading.textContent='暂时打不开'+XiaolouConfig.name+'的家';detail.textContent=why;
+   load.replaceChildren(heading,detail);
  }
  const context=canvas.getContext('webgl2',{alpha:false,antialias:true,powerPreference:'high-performance'});
  if(!context){fail('请使用支持 WebGL 2 的桌面浏览器，开启硬件加速后重新打开。');return}
@@ -114,7 +116,7 @@ export function launch(layout,town,asset,urls){
    try{localStorage.setItem(keepsakeKey,JSON.stringify([...life.met]))}catch{}
    sayHello(rooms[place].name).catch(()=>{}); // A connected AI hears about it.
    if(!her.asleep)app.react('happy',2850);
-   $('#reply b').textContent=her.asleep?'轻轻地':'小楼';
+   $('#reply b').textContent=her.asleep?'轻轻地':XiaolouConfig.name;
    $('#reply em').textContent=first?'✦ '+rooms[place].name+'　'+life.met.size+' / 8':'';
    $('#reply span').textContent=note;reply.hidden=false;
    clearTimeout(replyTimer);replyTimer=setTimeout(()=>{reply.hidden=true;if(first&&life.met.size===8&&!full)ask(true)},5570);
@@ -180,7 +182,7 @@ export function launch(layout,town,asset,urls){
  const walk=walker(canvas,(to,entry)=>jump(to,entry),tell);
  const app=createRoom3d({layout,town,canvas,cameras,context,bubble:document.createElement('div'),
    spriteNames:[],spriteFor:()=>'',paintFish(){},onLife,positionAt:()=>her.pos,isFacingLeft:()=>false,
-   openDrawing(d){if(place==='studio'&&d)showArt(d.title||'小楼的画',asset('/drawings/'+d.name),d.name)},
+   openDrawing(d){if(place==='studio'&&d)showArt(d.title||XiaolouConfig.name+'的画',asset('/drawings/'+d.name),d.name)},
    openNotes(){if(place==='study')focus('study-page')},
    onModelConfig(){app.setAppearance('model')},
    onUnavailable(){fail('画面中断了，刷新页面再试一次。')},
@@ -274,7 +276,7 @@ export function launch(layout,town,asset,urls){
    if(place==='balcony'&&life.wish){
      if(!app.delivered)return;
      if(!letters.has(bucket))letters.set(bucket,stationery(bucket));
-     const card=letters.get(bucket);showArt('小楼的来信',card.src,card.name,card.alt);return;
+     const card=letters.get(bucket);showArt(XiaolouConfig.name+'的来信',card.src,card.name,card.alt);return;
    }
    if(place==='bedroom')bucket='night';
    life.surprise(!life.wish);
@@ -366,6 +368,15 @@ export function launch(layout,town,asset,urls){
    if(e.target===d&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))d.close();
  });
  $('#art').addEventListener('close',()=>{if(place==='balcony'&&together()){life.surprise(false);apply();controls()}});
+ $('#clearProgress').onclick=()=>{
+   if(!confirm('清除当前浏览器中这个小世界的黑板、相遇记录和出游进度？纸条和来访记录会保留。'))return;
+   try{
+     localStorage.removeItem('little-house.chalk.1');
+     localStorage.removeItem(keepsakeKey);
+     comeHome();
+   }catch{alert('无法访问浏览器存储，请在浏览器设置中清除本站数据。');return}
+   location.reload();
+ };
  $('#help').onclick=()=>dialog('#guide');$('#mapBtn').onclick=()=>dialog('#map');
  $('#walk').onclick=()=>toggleWalk();$('#reset').onclick=reset;$('#hide').onclick=$('#back').onclick=toggle;
  let tap=null;
