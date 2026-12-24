@@ -81,6 +81,8 @@ Your AI hears the result of an activity at once, while the page plays it in real
 After 45 quiet minutes she goes back to living by herself. An outing always runs to its end.
 To have your AI visit often, wake it on a schedule from your side and let it start with `room_look`.
 
+The room tells your AI where it is in words only. To let it see, take a set of pictures for it: [Let your AI see](docs/让鱼看见.md#in-english).
+
 <details>
 <summary>No MCP support? Use the local address</summary>
 
